@@ -56,4 +56,9 @@ npm run test
 
 - In the future, I may switch to using the TanStack Router loader method in both the index file and the employeeId file, so that data is fetched before the component renders.
 
--
+- Test the /employee/{id} page, I didn't feel I needed to here because it would've been similar but less difficult tests as the index page.
+
+
+- Implement pagination or infinite scrolling to improve performance and user experience
+
+- Add the ability to export absences as CSV or Excel for reporting purposes.

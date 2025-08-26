@@ -49,7 +49,7 @@ function RouteComponent() {
       <div className="mb-4">
         <button
           className="text-blue-500 hover:text-blue-700"
-          onClick={() => navigate({ to: '/' })} // navigate back to index route
+          onClick={() => navigate({ to: '/' })}
         >
           ← Return to all Absences List
         </button>
@@ -59,11 +59,7 @@ function RouteComponent() {
       </PageTitle>
 
       <Table
-        tableData={absencesToTableRows(
-          employeeAbsences,
-          undefined
-          // `/employees${employeeId}`
-        )}
+        tableData={absencesToTableRows(employeeAbsences, undefined)}
         tableColumns={TABLE_COLUMNS}
       />
     </Page>

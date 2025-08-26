@@ -116,14 +116,13 @@ describe('Table component', () => {
 
     const scoreHeader = screen.getByText('Score')
 
-    // Click to sort ascending (low to high)
     fireEvent.click(scoreHeader)
     const rowsAfterFirstClick = screen.getAllByRole('row')
     expect(rowsAfterFirstClick[1]).toHaveTextContent('Charlie') // 78
     expect(rowsAfterFirstClick[2]).toHaveTextContent('Alice') // 85
     expect(rowsAfterFirstClick[3]).toHaveTextContent('Bob') // 92
 
-    // Click again to sort descending (high to low)
+
     fireEvent.click(scoreHeader)
     const rowsAfterSecondClick = screen.getAllByRole('row')
     expect(rowsAfterSecondClick[1]).toHaveTextContent('Bob') // 92
@@ -136,14 +135,12 @@ describe('Table component', () => {
 
     const dateHeader = screen.getByText('Date')
 
-    // Click to sort ascending (earliest to latest)
     fireEvent.click(dateHeader)
     const rowsAfterFirstClick = screen.getAllByRole('row')
     expect(rowsAfterFirstClick[1]).toHaveTextContent('Charlie') // 2023-12-31
     expect(rowsAfterFirstClick[2]).toHaveTextContent('Alice') // 2024-01-01
     expect(rowsAfterFirstClick[3]).toHaveTextContent('Bob') // 2024-01-02
 
-    // Click again to sort descending (latest to earliest)
     fireEvent.click(dateHeader)
     const rowsAfterSecondClick = screen.getAllByRole('row')
     expect(rowsAfterSecondClick[1]).toHaveTextContent('Bob') // 2024-01-02
@@ -164,10 +161,8 @@ describe('Table component', () => {
       initialRows[3].textContent
     ]
 
-    // Click on non-sortable column
     fireEvent.click(statusHeader)
 
-    // Order should remain the same
     const rowsAfterClick = screen.getAllByRole('row')
     const orderAfterClick = [
       rowsAfterClick[1].textContent,
@@ -188,7 +183,6 @@ describe('Table component', () => {
       />
     )
 
-    // Should be sorted by name descending initially
     const rows = screen.getAllByRole('row')
     expect(rows[1]).toHaveTextContent('Charlie')
     expect(rows[2]).toHaveTextContent('Bob')
@@ -212,10 +206,8 @@ describe('Table component', () => {
     const nameHeader = screen.getByText('Name').closest('th')
     const statusHeader = screen.getByText('Status').closest('th')
 
-    // Sortable header should have cursor-pointer class
-    expect(nameHeader).toHaveClass('cursor-pointer')
 
-    // Non-sortable header should not have cursor-pointer class
+    expect(nameHeader).toHaveClass('cursor-pointer')
     expect(statusHeader).not.toHaveClass('cursor-pointer')
   })
 })

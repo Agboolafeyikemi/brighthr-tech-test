@@ -40,7 +40,10 @@ describe('EmployeeLink', () => {
     const useMatchRouteMock = vi.mocked(router.useMatchRoute)
 
     useMatchRouteMock.mockImplementation(
-      () => () => ({ employeeId: employee.id }) as any
+      () =>
+        (() => ({ employeeId: employee.id }) as unknown) as ReturnType<
+          typeof router.useMatchRoute
+        >
     )
 
     render(<EmployeeLink employee={employee} />)
