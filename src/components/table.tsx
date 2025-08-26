@@ -71,7 +71,7 @@ export const Table = <T extends string>({
     }
     setSortConfig({ key, direction })
   }
-  console.log(tableData, 'tableData')
+
   return (
     <div className={cn('overflow-hidden rounded-t-lg', className)}>
       <table className="w-full border-collapse border-2 border-slate-100 bg-white text-left">
