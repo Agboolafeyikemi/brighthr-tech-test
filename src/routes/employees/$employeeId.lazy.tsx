@@ -6,7 +6,7 @@ import Page from 'components/page'
 import PageTitle from 'components/page-title'
 import { absencesToTableRows, TABLE_COLUMNS } from 'utils/absenceTableRows'
 
-// In future I might use the Tan Router loader method
+// Todo: In future I might use the Tan Router loader method
 export const Route = createLazyFileRoute('/employees/$employeeId')({
   component: RouteComponent
 })

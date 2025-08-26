@@ -1,22 +1,29 @@
+import React from 'react'
 import { render, screen } from '@testing-library/react'
-import { describe, expect, vi } from 'vitest'
+import { describe, test, expect, vi } from 'vitest'
 import { EmployeeLink } from '../../src/utils/employeeLink'
 import { AbsenceRecord, Conflict } from 'types'
 import * as router from '@tanstack/react-router'
 
-// Dummy employee
 const employee: AbsenceRecord['employee'] = {
-  id: 1,
+  id: '1',
   firstName: 'John',
   lastName: 'Doe'
 }
 const conflict: Conflict = { conflicts: true }
 
-// Mock Link and useMatchRoute
-vi.mock('@tanstack/react-router', () => ({
-  Link: ({ children, ...props }: any) => <a {...props}>{children}</a>,
-  useMatchRoute: vi.fn(() => () => false)
-}))
+// Mock Link and useMatchRoute with proper typing
+vi.mock('@tanstack/react-router', () => {
+  return {
+    Link: ({
+      children,
+      ...props
+    }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
+      <a {...props}>{children}</a>
+    ),
+    useMatchRoute: vi.fn(() => () => false)
+  }
+})
 
 describe('EmployeeLink', () => {
   test('renders employee name correctly', () => {
@@ -30,11 +37,11 @@ describe('EmployeeLink', () => {
   })
 
   test('applies disabled state and style when route is active', () => {
-    // Access the mocked function
     const useMatchRouteMock = vi.mocked(router.useMatchRoute)
-    useMatchRouteMock.mockImplementation(() => () => ({
-      employeeId: String(employee.id)
-    }))
+
+    useMatchRouteMock.mockImplementation(
+      () => () => ({ employeeId: employee.id }) as any
+    )
 
     render(<EmployeeLink employee={employee} />)
     const link = screen.getByText('John Doe').closest('a')
